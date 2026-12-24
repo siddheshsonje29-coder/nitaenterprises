@@ -7,6 +7,7 @@ export const CONFIG = {
   port: Number(process.env.PORT || 4000),
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   publicAppUrl: (process.env.PUBLIC_APP_URL || 'http://localhost:5173').replace(/\/$/, ''),
+  publicApiUrl: (process.env.PUBLIC_API_URL || '').trim().replace(/\/$/, ''),
   mongoUri: (process.env.MONGODB_URI || '').trim(),
   jwtSecret:
     process.env.JWT_SECRET ||

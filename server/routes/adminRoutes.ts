@@ -68,10 +68,13 @@ router.post('/auth/login', loginLimiter, async (req, res) => {
       role: 'admin',
     })
 
+    const isCrossSiteHttps =
+      process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER)
+
     res.cookie(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      sameSite: isCrossSiteHttps ? 'none' : 'lax',
+      secure: isCrossSiteHttps,
       maxAge: 12 * 60 * 60 * 1000,
     })
 
@@ -92,7 +95,13 @@ router.post('/auth/login', loginLimiter, async (req, res) => {
 })
 
 router.post('/auth/logout', (_req, res) => {
-  res.clearCookie(ADMIN_COOKIE_NAME)
+  const isCrossSiteHttps =
+    process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER)
+  res.clearCookie(ADMIN_COOKIE_NAME, {
+    httpOnly: true,
+    sameSite: isCrossSiteHttps ? 'none' : 'lax',
+    secure: isCrossSiteHttps,
+  })
   res.json({ ok: true })
 })
 
@@ -289,7 +298,9 @@ router.post('/admin/quotations/:id/send-whatsapp', requireAdmin, async (req, res
         ? `91${customerWa}`
         : BUSINESS_CONSTANTS.whatsappNumber
 
-    const pdfUrl = `${CONFIG.publicAppUrl}/api/quotations/pdf/${quotation.pdfAccessToken}?download=1`
+    const apiBase =
+      CONFIG.publicApiUrl || `${req.protocol}://${req.get('host')}`
+    const pdfUrl = `${apiBase}/api/quotations/pdf/${quotation.pdfAccessToken}?download=1`
 
     const message = [
       `Dear ${quotation.customerDetails.fullName},`,

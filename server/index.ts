@@ -25,9 +25,25 @@ export async function createServerApp() {
     }),
   )
 
+  const allowedOrigins = new Set(
+    [
+      ...CONFIG.clientOrigin.split(',').map((o) => o.trim()),
+      CONFIG.publicAppUrl,
+      'https://nitaenterprises.vercel.app',
+      'http://localhost:5173',
+      'http://localhost:5174',
+    ].filter(Boolean),
+  )
+
   app.use(
     cors({
-      origin: [CONFIG.clientOrigin, CONFIG.publicAppUrl],
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.has(origin)) {
+          callback(null, true)
+          return
+        }
+        callback(new Error(`CORS blocked origin: ${origin}`))
+      },
       credentials: true,
     }),
   )

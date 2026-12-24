@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import nitaLogoUrl from '@/assets/nita-logo.jpg'
 import { BUSINESS_INFO } from '@/data/business'
+import { apiUrl } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import {
   formatINR,
@@ -279,7 +280,7 @@ export function TrackQuotationPage() {
 
                   <div className="flex flex-wrap gap-2">
                     <a
-                      href={result.quotation.pdfDownloadUrl}
+                      href={apiUrl(result.quotation.pdfDownloadUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-xl border border-[#F5B82E]/40 bg-[#08090D] px-4 py-2.5 text-xs font-semibold text-white hover:border-[#F5B82E] hover:text-[#F5B82E]"
@@ -288,7 +289,7 @@ export function TrackQuotationPage() {
                       View PDF
                     </a>
                     <a
-                      href={`${result.quotation.pdfDownloadUrl}?download=1`}
+                      href={apiUrl(`${result.quotation.pdfDownloadUrl}?download=1`)}
                       className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F5B82E] to-[#D99526] px-4 py-2.5 text-xs font-semibold text-[#08090D]"
                     >
                       <Download className="h-4 w-4" />

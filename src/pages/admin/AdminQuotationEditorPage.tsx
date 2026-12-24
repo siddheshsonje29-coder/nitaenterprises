@@ -14,6 +14,7 @@ import {
   Save,
   Trash2,
 } from 'lucide-react'
+import { apiUrl } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import {
   fetchAdminQuotationDetail,
@@ -480,13 +481,13 @@ export function AdminQuotationEditorPage() {
                   {reqRecord.attachments.map((att) => (
                     <a
                       key={att.filename}
-                      href={att.url}
+                      href={apiUrl(att.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="overflow-hidden rounded-xl border border-white/10 bg-[#08090D]"
                     >
                       <img
-                        src={att.url}
+                        src={apiUrl(att.url)}
                         alt={att.originalName}
                         className="h-24 w-full object-cover"
                       />
@@ -518,7 +519,7 @@ export function AdminQuotationEditorPage() {
                 {quotation && (
                   <>
                     <a
-                      href={`/api/admin/quotations/${encodeURIComponent(reqRecord.requestId)}/pdf`}
+                      href={apiUrl(`/api/admin/quotations/${encodeURIComponent(reqRecord.requestId)}/pdf`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5B82E]/40 bg-[#08090D] px-3.5 py-2 text-xs font-semibold text-white hover:border-[#F5B82E] hover:text-[#F5B82E]"
@@ -527,7 +528,7 @@ export function AdminQuotationEditorPage() {
                       View / Print PDF
                     </a>
                     <a
-                      href={`/api/admin/quotations/${encodeURIComponent(reqRecord.requestId)}/pdf?download=1`}
+                      href={apiUrl(`/api/admin/quotations/${encodeURIComponent(reqRecord.requestId)}/pdf?download=1`)}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5B82E]/40 bg-[#08090D] px-3.5 py-2 text-xs font-semibold text-[#F5B82E] hover:border-[#F5B82E]"
                     >
                       <Download className="h-3.5 w-3.5" />

@@ -500,7 +500,9 @@ router.post('/admin/billing/:billNumber/share-whatsapp', requireAdmin, async (re
       return
     }
     const settings = await billingStore.getBusinessSettings()
-    const pdfUrl = `${CONFIG.publicAppUrl}/api/billing/pdf/${bill.pdfAccessToken}?download=1`
+    const apiBase =
+      CONFIG.publicApiUrl || `${req.protocol}://${req.get('host')}`
+    const pdfUrl = `${apiBase}/api/billing/pdf/${bill.pdfAccessToken}?download=1`
 
     // Exact message structure specified in prompt Section 10:
     const message = [

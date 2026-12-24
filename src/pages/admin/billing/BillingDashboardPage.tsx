@@ -22,6 +22,7 @@ import {
   type BillRecord,
 } from '@/services/billingApi'
 import { formatINR } from '@/services/quotationApi'
+import { apiUrl } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 export function BillingDashboardPage() {
@@ -298,7 +299,7 @@ export function BillingDashboardPage() {
                           )}
 
                           <a
-                            href={`/api/admin/billing/${encodeURIComponent(bill.billNumber)}/pdf?download=1`}
+                            href={apiUrl(`/api/admin/billing/${encodeURIComponent(bill.billNumber)}/pdf?download=1`)}
                             title="Download PDF"
                             className="rounded-lg border border-white/12 bg-[#08090D] p-1.5 text-[#B8BAC2] hover:border-[#F5B82E] hover:text-[#F5B82E]"
                           >
@@ -306,7 +307,7 @@ export function BillingDashboardPage() {
                           </a>
 
                           <a
-                            href={`/api/admin/billing/${encodeURIComponent(bill.billNumber)}/pdf`}
+                            href={apiUrl(`/api/admin/billing/${encodeURIComponent(bill.billNumber)}/pdf`)}
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Print / Open PDF"

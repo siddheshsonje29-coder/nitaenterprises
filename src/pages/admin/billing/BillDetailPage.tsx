@@ -34,6 +34,7 @@ import {
   type PaymentRecord,
 } from '@/services/billingApi'
 import { formatINR } from '@/services/quotationApi'
+import { apiUrl } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 const PAYMENT_METHODS: PaymentMethod[] = ['Cash', 'UPI', 'Bank Transfer', 'Other']
@@ -246,7 +247,7 @@ export function BillDetailPage() {
           )}
 
           <a
-            href={`/api/admin/billing/${encodeURIComponent(bill.billNumber)}/pdf?download=1`}
+            href={apiUrl(`/api/admin/billing/${encodeURIComponent(bill.billNumber)}/pdf?download=1`)}
             className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F5B82E] to-[#D99526] px-3.5 py-2 text-xs font-semibold text-[#08090D]"
           >
             <Download className="h-3.5 w-3.5" />

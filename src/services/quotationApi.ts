@@ -1,4 +1,5 @@
 import type { ServiceId } from '@/data/business'
+import { apiUrl } from '@/lib/api'
 
 export type QuotationRequestStatus =
   | 'new'
@@ -177,7 +178,7 @@ export function formatINR(amount: number): string {
 }
 
 async function apiJson<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(apiUrl(url), {
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
@@ -193,8 +194,9 @@ async function apiJson<T>(url: string, options?: RequestInit): Promise<T> {
 }
 
 export async function submitQuotationRequest(formData: FormData) {
-  const res = await fetch('/api/quotations/request', {
+  const res = await fetch(apiUrl('/api/quotations/request'), {
     method: 'POST',
+    credentials: 'include',
     body: formData,
   })
   const data = (await res.json().catch(() => ({}))) as {
@@ -344,7 +346,7 @@ export function sendQuotationWhatsApp(requestId: string) {
 
 export async function sendQuotationEmail(requestId: string) {
   const res = await fetch(
-    `/api/admin/quotations/${encodeURIComponent(requestId)}/send-email`,
+    apiUrl(`/api/admin/quotations/${encodeURIComponent(requestId)}/send-email`),
     {
       method: 'POST',
       credentials: 'include',

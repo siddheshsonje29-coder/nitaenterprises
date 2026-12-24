@@ -1,3 +1,5 @@
+import { apiUrl } from '@/lib/api'
+
 export type BillLifecycleStatus = 'draft' | 'finalized' | 'cancelled'
 export type BillPaymentStatus = 'paid' | 'partially_paid' | 'unpaid'
 export type PaymentMethod = 'Cash' | 'UPI' | 'Bank Transfer' | 'Other'
@@ -209,7 +211,7 @@ export function numberToIndianRupeesWords(amount: number): string {
 }
 
 async function apiJson<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(apiUrl(url), {
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
